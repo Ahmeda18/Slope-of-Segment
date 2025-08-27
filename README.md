@@ -1,1 +1,1 @@
-# Slope-of-Segment
+# Slope-intercept-Form
