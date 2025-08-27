@@ -3,18 +3,13 @@ function getRandomInt(min, max) {
 }
 
 function generateQuestion() {
-    // Random slope and intercept
     const m = getRandomInt(-5, 5);
     const b = getRandomInt(-10, 10);
-    // Random x in range
     const x = getRandomInt(-8, 8);
-    // y from equation or random
     let y;
-    // 50% chance point is on the line
     if (Math.random() < 0.5) {
         y = m * x + b;
     } else {
-        // Offset y so it's not on the line
         let offset = getRandomInt(1, 5);
         if (Math.random() < 0.5) offset *= -1;
         y = m * x + b + offset;
@@ -63,13 +58,11 @@ function drawGraph(q) {
     const canvas = document.getElementById('graph');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    // Axes
     ctx.strokeStyle = '#aaa';
     ctx.beginPath();
-    ctx.moveTo(200, 0); ctx.lineTo(200, 400); // y-axis
-    ctx.moveTo(0, 200); ctx.lineTo(400, 200); // x-axis
+    ctx.moveTo(200, 0); ctx.lineTo(200, 400);
+    ctx.moveTo(0, 200); ctx.lineTo(400, 200);
     ctx.stroke();
-    // Draw line y = mx + b
     ctx.strokeStyle = '#007bff';
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -84,14 +77,12 @@ function drawGraph(q) {
         }
     }
     ctx.stroke();
-    // Draw point
     ctx.fillStyle = '#e74c3c';
     let px = q.x + 200;
     let py = 200 - q.y;
     ctx.beginPath();
     ctx.arc(px, py, 6, 0, 2 * Math.PI);
     ctx.fill();
-    // Labels
     ctx.fillStyle = '#333';
     ctx.font = '12px Arial';
     ctx.fillText('x', 390, 210);
